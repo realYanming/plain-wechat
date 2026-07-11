@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="微信简排 PlainWeChat：一个克制、清爽、可直接复制到微信公众号后台的 Markdown 排版工具。"
+    />
+    <meta name="theme-color" content="#FF4C00" />
+    <title>微信简排 · PlainWeChat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">PW</div>
+          <div>
+            <h1>PlainWeChat</h1>
+            <p>微信简排 · Clean Markdown for WeChat</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="button button-secondary" id="sampleButton" type="button">Sample</button>
+          <button class="button button-secondary" id="copyHtmlButton" type="button">Copy HTML</button>
+          <button class="button button-primary" id="copyRichButton" type="button">Copy Rich Text</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel editor-panel">
+          <div class="panel-header">
+            <span>Markdown</span>
+            <span id="wordCount">0 chars</span>
+          </div>
+          <textarea id="markdownInput" spellcheck="false"></textarea>
+        </section>
+
+        <aside class="panel controls-panel">
+          <div class="panel-header">
+            <span>Style</span>
+            <button class="reset-button" id="resetButton" type="button">Reset</button>
+          </div>
+
+          <label class="field">
+            <span>Preset</span>
+            <select id="presetSelect">
+              <option value="appso">APPSO Clean</option>
+              <option value="notebook">Notebook Grey</option>
+              <option value="product">Product Note</option>
+              <option value="calm">Calm Editorial</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Accent</span>
+            <input id="accentInput" type="color" />
+          </label>
+
+          <label class="field">
+            <span>Body Color</span>
+            <input id="bodyColorInput" type="color" />
+          </label>
+
+          <label class="field">
+            <span>Font Size</span>
+            <input id="fontSizeInput" type="range" min="14" max="17" step="1" />
+            <output id="fontSizeValue"></output>
+          </label>
+
+          <label class="field">
+            <span>Line Height</span>
+            <input id="lineHeightInput" type="range" min="1.55" max="1.9" step="0.05" />
+            <output id="lineHeightValue"></output>
+          </label>
+
+          <label class="field">
+            <span>Paragraph Gap</span>
+            <input id="paragraphGapInput" type="range" min="12" max="24" step="1" />
+            <output id="paragraphGapValue"></output>
+          </label>
+
+          <label class="field">
+            <span>Link Mode</span>
+            <select id="linkModeSelect">
+              <option value="footnote">Footnote</option>
+              <option value="inline">Inline</option>
+              <option value="plain">Plain Text</option>
+            </select>
+          </label>
+
+          <label class="switch-field">
+            <input id="justifyInput" type="checkbox" />
+            <span>Justify body text</span>
+          </label>
+        </aside>
+
+        <section class="panel preview-panel">
+          <div class="panel-header">
+            <span>Preview</span>
+            <span id="copyStatus">Ready</span>
+          </div>
+          <div class="phone-preview">
+            <article id="wechatPreview" class="wechat-preview"></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="copyRoot" class="copy-root" aria-hidden="true"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
