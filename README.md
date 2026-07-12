@@ -8,8 +8,6 @@
 
 **GitHub:** https://github.com/realYanming/plain-wechat/
 
-**Created by:** [@realYanming](https://x.com/realYanming)
-
 ## 为什么做它
 
 很多 Markdown 排版工具默认样式太用力：标题像海报、引用像广告条、颜色和装饰比正文更抢眼。
@@ -121,3 +119,5 @@ GitHub Pages 设置：
 ## License
 
 [MIT](./LICENSE)
+
+Created by [@realYanming](https://x.com/realYanming)

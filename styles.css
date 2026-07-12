@@ -119,6 +119,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 38px;
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -160,6 +161,12 @@ button {
 .reset-button:hover {
   border-color: var(--line-strong);
   background: #ffffff;
+}
+
+.button-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
 }
 
 .workspace {
