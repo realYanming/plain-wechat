@@ -169,6 +169,12 @@ button {
   flex: 0 0 auto;
 }
 
+.button-icon-only {
+  width: 42px;
+  min-width: 42px;
+  padding: 0;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(360px, 1.08fr) minmax(250px, 280px) minmax(390px, 0.92fr);
