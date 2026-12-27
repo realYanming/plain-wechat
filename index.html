@@ -1,14 +1,30 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="微信简排 PlainWeChat：克制、清爽、可直接复制到微信公众号后台的 Markdown 排版工作室。"
     />
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#ffffff" />
     <title>微信简排 · PlainWeChat</title>
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("plain-wechat-theme");
+          var theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) schemeMeta.content = theme;
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.content = theme === "dark" ? "#131417" : "#ffffff";
+          var savedLang = localStorage.getItem("plain-wechat-lang");
+          if (savedLang === "en") document.documentElement.lang = "en";
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -24,7 +40,7 @@
             </span>
             <div class="brand-text">
               <h1>PlainWeChat</h1>
-              <span class="brand-tag">微信简排</span>
+              <span class="brand-tag" id="brandSubtitle">微信简排</span>
             </div>
           </div>
 
@@ -38,7 +54,7 @@
               />
               <path d="M6 8h4M6 10.5h2.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
             </svg>
-            <span>Sample</span>
+            <span id="sampleButtonLabel">示例</span>
           </button>
         </div>
 
@@ -47,11 +63,48 @@
             <span class="meta-swatch" id="activePresetDot" aria-hidden="true"></span>
             <span id="activePresetLabel">Signal Orange</span>
             <span class="meta-sep" aria-hidden="true">·</span>
-            <span id="wordCount">0 chars</span>
+            <span id="wordCount">0 字</span>
           </div>
         </div>
 
         <div class="topbar-right">
+          <button
+            class="studio-icon-btn"
+            id="themeToggleButton"
+            type="button"
+            aria-label="切换深色模式"
+            title="切换深色模式"
+          >
+            <svg viewBox="0 0 16 16" fill="none" class="theme-icon theme-icon-moon" aria-hidden="true">
+              <path
+                d="M13.25 9.65A5.5 5.5 0 0 1 6.35 2.75a5.5 5.5 0 1 0 6.9 6.9Z"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg viewBox="0 0 16 16" fill="none" class="theme-icon theme-icon-sun" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.75" stroke="currentColor" stroke-width="1.4" />
+              <path
+                d="M8 1.75v1.4M8 12.85v1.4M3.58 3.58l.99.99M11.43 11.43l.99.99M1.75 8h1.4M12.85 8h1.4M3.58 12.42l.99-.99M11.43 4.57l.99-.99"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="studio-pill studio-pill-lang"
+            id="langToggleButton"
+            type="button"
+            aria-label="Switch to English"
+            title="Switch to English"
+          >
+            EN
+          </button>
+
           <button class="studio-pill" id="copyHtmlButton" type="button">
             <svg viewBox="0 0 16 16" fill="none" class="pill-icon" aria-hidden="true">
               <path
@@ -62,7 +115,7 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <span>Copy HTML</span>
+            <span id="copyHtmlLabel">复制 HTML</span>
           </button>
 
           <button class="cta-luminous studio-pill-primary" id="copyRichButton" type="button">
@@ -75,61 +128,63 @@
                 stroke-linecap="round"
               />
             </svg>
-            <span id="copyRichLabel">Copy Rich Text</span>
+            <span id="copyRichLabel">复制富文本</span>
           </button>
         </div>
       </header>
 
       <main class="workspace">
-        <section class="pane editor-pane" aria-label="Markdown editor">
+        <section class="pane editor-pane" id="editorPane" aria-label="Markdown 编辑器">
           <div class="pane-header">
-            <span class="pane-title">Markdown</span>
-            <span class="pane-badge font-mono-num" id="editorLineCount">0 lines</span>
+            <span class="pane-title" id="editorPaneTitle">Markdown</span>
+            <span class="pane-badge font-mono-num" id="editorLineCount">0 行</span>
           </div>
           <textarea
             id="markdownInput"
             class="editor-textarea studio-scroll"
             spellcheck="false"
-            aria-label="Markdown input"
-            placeholder="Paste or write Markdown here..."
+            aria-label="Markdown 输入"
+            placeholder="粘贴或输入 Markdown 内容..."
           ></textarea>
         </section>
 
-        <section class="pane preview-pane" aria-label="WeChat mobile preview">
+        <section class="pane preview-pane" id="previewPane" aria-label="微信移动端预览">
           <div class="pane-header pane-header-stage">
-            <span class="pane-title">Preview</span>
-            <span class="pane-badge font-mono-num">WeChat · 390px</span>
+            <span class="pane-title" id="previewPaneTitle">预览</span>
+            <span class="pane-badge font-mono-num" id="previewDeviceBadge">微信 · 390px</span>
           </div>
           <div class="phone-preview studio-scroll">
             <div class="device-frame">
-              <div class="device-chrome" aria-hidden="true">
-                <span class="device-time font-mono-num">9:41</span>
-                <span class="device-notch"></span>
-                <span class="device-indicators">
-                  <span class="signal-bars"></span>
-                  <span class="battery-cap"></span>
-                </span>
+              <div class="device-screen">
+                <div class="device-chrome" aria-hidden="true">
+                  <span class="device-time font-mono-num">9:41</span>
+                  <span class="device-notch"></span>
+                  <span class="device-indicators">
+                    <span class="signal-bars"></span>
+                    <span class="battery-cap"></span>
+                  </span>
+                </div>
+                <div class="device-nav" aria-hidden="true">
+                  <span class="device-back">‹</span>
+                  <span class="device-nav-title" id="deviceNavTitle">公众号预览</span>
+                  <span class="device-more">•••</span>
+                </div>
+                <article id="wechatPreview" class="wechat-preview"></article>
               </div>
-              <div class="device-nav" aria-hidden="true">
-                <span class="device-back">‹</span>
-                <span class="device-nav-title">公众号预览</span>
-                <span class="device-more">•••</span>
-              </div>
-              <article id="wechatPreview" class="wechat-preview"></article>
             </div>
           </div>
         </section>
 
-        <aside class="pane inspector-pane" aria-label="Style inspector">
+        <aside class="pane inspector-pane" id="inspectorPane" aria-label="样式面板">
           <div class="pane-header">
-            <span class="pane-title">Style</span>
-            <span class="pane-badge font-mono-num">5 Presets</span>
+            <span class="pane-title" id="stylePaneTitle">样式</span>
+            <span class="pane-badge font-mono-num" id="presetCountBadge">5 套预设</span>
           </div>
 
           <div class="inspector-body studio-scroll">
             <section class="inspector-section" aria-labelledby="presetsHeading">
               <div class="section-heading">
-                <span id="presetsHeading">Presets</span>
+                <span id="presetsHeading">预设</span>
               </div>
               <div
                 id="presetGrid"
@@ -141,26 +196,26 @@
 
             <section class="inspector-section" aria-labelledby="paletteHeading">
               <div class="section-heading">
-                <span id="paletteHeading">Colors</span>
+                <span id="paletteHeading">色彩</span>
               </div>
               <div class="color-grid">
                 <label class="color-card" for="accentInput">
                   <span class="color-card-meta">
-                    <span class="color-card-label">Accent</span>
+                    <span class="color-card-label" id="accentLabel">强调色</span>
                     <span class="color-card-hex font-mono-num" id="accentHex">#FF4C00</span>
                   </span>
                   <span class="color-swatch-wrap">
-                    <input id="accentInput" type="color" aria-label="Accent color" />
+                    <input id="accentInput" type="color" aria-label="强调色" />
                   </span>
                 </label>
 
                 <label class="color-card" for="bodyColorInput">
                   <span class="color-card-meta">
-                    <span class="color-card-label">Body</span>
+                    <span class="color-card-label" id="bodyColorLabel">正文色</span>
                     <span class="color-card-hex font-mono-num" id="bodyColorHex">#222222</span>
                   </span>
                   <span class="color-swatch-wrap">
-                    <input id="bodyColorInput" type="color" aria-label="Body text color" />
+                    <input id="bodyColorInput" type="color" aria-label="正文颜色" />
                   </span>
                 </label>
               </div>
@@ -168,13 +223,13 @@
 
             <section class="inspector-section" aria-labelledby="typographyHeading">
               <div class="section-heading">
-                <span id="typographyHeading">Typography</span>
+                <span id="typographyHeading">排版</span>
               </div>
 
               <div class="slider-stack">
                 <div class="slider-field">
                   <div class="slider-header">
-                    <label for="fontSizeInput">Font Size</label>
+                    <label for="fontSizeInput" id="fontSizeLabel">字号</label>
                     <output id="fontSizeValue" class="value-chip font-mono-num" for="fontSizeInput"></output>
                   </div>
                   <input
@@ -189,7 +244,7 @@
 
                 <div class="slider-field">
                   <div class="slider-header">
-                    <label for="lineHeightInput">Line Height</label>
+                    <label for="lineHeightInput" id="lineHeightLabel">行高</label>
                     <output id="lineHeightValue" class="value-chip font-mono-num" for="lineHeightInput"></output>
                   </div>
                   <input
@@ -204,7 +259,7 @@
 
                 <div class="slider-field">
                   <div class="slider-header">
-                    <label for="paragraphGapInput">Paragraph Gap</label>
+                    <label for="paragraphGapInput" id="paragraphGapLabel">段距</label>
                     <output id="paragraphGapValue" class="value-chip font-mono-num" for="paragraphGapInput"></output>
                   </div>
                   <input
@@ -221,33 +276,54 @@
 
             <section class="inspector-section" aria-labelledby="formatHeading">
               <div class="section-heading">
-                <span id="formatHeading">Formatting</span>
+                <span id="formatHeading">格式</span>
               </div>
 
               <div class="control-group">
-                <span class="control-label" id="linkModeLabel">Link Mode</span>
+                <span class="control-label" id="linkModeLabel">链接模式</span>
                 <div
                   id="linkModeGroup"
                   class="segmented-control"
                   role="radiogroup"
                   aria-labelledby="linkModeLabel"
                 >
-                  <button type="button" role="radio" class="segmented-btn" data-link-mode="footnote" aria-checked="true">
-                    Footnote
+                  <button
+                    type="button"
+                    role="radio"
+                    class="segmented-btn"
+                    data-link-mode="footnote"
+                    id="linkModeFootnote"
+                    aria-checked="true"
+                  >
+                    脚注
                   </button>
-                  <button type="button" role="radio" class="segmented-btn" data-link-mode="inline" aria-checked="false">
-                    Inline
+                  <button
+                    type="button"
+                    role="radio"
+                    class="segmented-btn"
+                    data-link-mode="inline"
+                    id="linkModeInline"
+                    aria-checked="false"
+                  >
+                    行内
                   </button>
-                  <button type="button" role="radio" class="segmented-btn" data-link-mode="plain" aria-checked="false">
-                    Plain
+                  <button
+                    type="button"
+                    role="radio"
+                    class="segmented-btn"
+                    data-link-mode="plain"
+                    id="linkModePlain"
+                    aria-checked="false"
+                  >
+                    纯文本
                   </button>
                 </div>
               </div>
 
               <label class="switch-row" for="justifyInput">
                 <span class="switch-copy">
-                  <span class="control-label">Justify Body Text</span>
-                  <span class="control-hint">Align paragraph edges cleanly</span>
+                  <span class="control-label" id="justifyLabel">正文两端对齐</span>
+                  <span class="control-hint" id="justifyHint">让段落左右边缘更整齐</span>
                 </span>
                 <input
                   id="justifyInput"
@@ -261,8 +337,8 @@
 
           <div class="inspector-footer">
             <div class="inspector-footer-left">
-              <span id="modifiedBadge" class="modified-badge" hidden>Modified</span>
-              <span id="inspectorNote" class="inspector-note">WeChat-safe inline CSS</span>
+              <span id="modifiedBadge" class="modified-badge" hidden>已修改</span>
+              <span id="inspectorNote" class="inspector-note">微信安全行内样式</span>
             </div>
             <button class="studio-pill studio-pill-sm" id="resetButton" type="button">
               <svg viewBox="0 0 16 16" fill="none" class="pill-icon-sm" aria-hidden="true">
@@ -274,14 +350,14 @@
                   stroke-linejoin="round"
                 />
               </svg>
-              <span>Reset</span>
+              <span id="resetButtonLabel">重置</span>
             </button>
           </div>
         </aside>
       </main>
 
       <footer class="studio-footer">
-        <p id="copyStatus" class="status-text" role="status" aria-live="polite">Ready</p>
+        <p id="copyStatus" class="status-text" role="status" aria-live="polite">就绪</p>
 
         <div class="footer-links">
           <a

@@ -8,7 +8,10 @@ const presets = {
   signal: {
     id: "signal",
     name: "Signal Orange",
-    cue: "Plain accent H2 · Crisp rhythm",
+    cue: {
+      zh: "无装饰强调色标题 · 清爽节奏",
+      en: "Plain accent H2 · Crisp rhythm"
+    },
     accent: "#FF4C00",
     bodyColor: defaultBodyColor,
     mutedColor: "#8b9098",
@@ -29,7 +32,10 @@ const presets = {
   swiss: {
     id: "swiss",
     name: "Swiss Mono",
-    cue: "Bottom-rule H2 · High-contrast mono",
+    cue: {
+      zh: "细底线章节标题 · 纯黑单色",
+      en: "Bottom-rule H2 · High-contrast mono"
+    },
     accent: "#111111",
     bodyColor: defaultBodyColor,
     mutedColor: "#71717a",
@@ -50,7 +56,10 @@ const presets = {
   forest: {
     id: "forest",
     name: "Forest Serif",
-    cue: "Serif headings · Warm paper quote",
+    cue: {
+      zh: "系统衬线标题 · 暖纸引用块",
+      en: "Serif headings · Warm paper quote"
+    },
     accent: "#1F5E4B",
     bodyColor: defaultBodyColor,
     mutedColor: "#7b807a",
@@ -71,7 +80,10 @@ const presets = {
   blueprint: {
     id: "blueprint",
     name: "Blueprint Tech",
-    cue: "Left-bar H2 · Left-aligned docs",
+    cue: {
+      zh: "工程蓝左竖线 · 左对齐文档",
+      en: "Left-bar H2 · Left-aligned docs"
+    },
     accent: "#1D4ED8",
     bodyColor: defaultBodyColor,
     mutedColor: "#64748b",
@@ -92,7 +104,10 @@ const presets = {
   newspaper: {
     id: "newspaper",
     name: "Newspaper Ink",
-    cue: "Editorial rules · Warm column",
+    cue: {
+      zh: "报刊上下细线 · 暖灰专栏",
+      en: "Editorial rules · Warm column"
+    },
     accent: "#B42318",
     bodyColor: defaultBodyColor,
     mutedColor: "#78716c",
@@ -109,6 +124,111 @@ const presets = {
     dividerStyle: "double",
     headingFont: sansFontStack,
     inlineCodeStyle: "editorial"
+  }
+};
+
+const i18n = {
+  zh: {
+    htmlLang: "zh-CN",
+    documentTitle: "微信简排 · PlainWeChat",
+    brandSubtitle: "微信简排",
+    sample: "示例",
+    copyHtml: "复制 HTML",
+    copyRich: "复制富文本",
+    copied: "已复制",
+    langToggleLabel: "EN",
+    langToggleAria: "Switch to English",
+    themeToDark: "切换深色模式",
+    themeToLight: "切换浅色模式",
+    editorTitle: "Markdown",
+    editorPaneAria: "Markdown 编辑器",
+    editorInputAria: "Markdown 输入",
+    editorPlaceholder: "粘贴或输入 Markdown 内容...",
+    previewTitle: "预览",
+    previewPaneAria: "微信移动端预览",
+    previewDeviceBadge: "微信 · 390px",
+    deviceNavTitle: "公众号预览",
+    styleTitle: "样式",
+    inspectorPaneAria: "样式面板",
+    presetCountBadge: "5 套预设",
+    presetsHeading: "预设",
+    paletteHeading: "色彩",
+    accentLabel: "强调色",
+    bodyColorLabel: "正文色",
+    typographyHeading: "排版",
+    fontSizeLabel: "字号",
+    lineHeightLabel: "行高",
+    paragraphGapLabel: "段距",
+    formatHeading: "格式",
+    linkModeLabel: "链接模式",
+    linkModeFootnote: "脚注",
+    linkModeInline: "行内",
+    linkModePlain: "纯文本",
+    justifyLabel: "正文两端对齐",
+    justifyHint: "让段落左右边缘更整齐",
+    modifiedBadge: "已修改",
+    inspectorNote: "微信安全行内样式",
+    reset: "重置",
+    formatCharCount: (n) => `${n} 字`,
+    formatLineCount: (n) => `${n} 行`,
+    statusReady: "就绪",
+    statusSampleLoaded: "已载入示例文章",
+    statusReset: "已重置为当前预设默认样式",
+    statusSwitchedPreset: (name) => `已切换预设：${name}`,
+    statusHtmlCopied: "已复制行内 HTML",
+    statusRichCopied: "已复制富文本，可直接粘贴到公众号后台",
+    statusCopyFailed: "复制失败，请检查剪贴板权限"
+  },
+  en: {
+    htmlLang: "en",
+    documentTitle: "PlainWeChat · Clean Markdown for WeChat",
+    brandSubtitle: "Clean Markdown for WeChat",
+    sample: "Sample",
+    copyHtml: "Copy HTML",
+    copyRich: "Copy Rich Text",
+    copied: "Copied",
+    langToggleLabel: "中文",
+    langToggleAria: "切换为中文",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
+    editorTitle: "Markdown",
+    editorPaneAria: "Markdown editor",
+    editorInputAria: "Markdown input",
+    editorPlaceholder: "Paste or write Markdown here...",
+    previewTitle: "Preview",
+    previewPaneAria: "WeChat mobile preview",
+    previewDeviceBadge: "WeChat · 390px",
+    deviceNavTitle: "WeChat Preview",
+    styleTitle: "Style",
+    inspectorPaneAria: "Style inspector",
+    presetCountBadge: "5 Presets",
+    presetsHeading: "Preset",
+    paletteHeading: "Colors",
+    accentLabel: "Accent",
+    bodyColorLabel: "Body Color",
+    typographyHeading: "Typography",
+    fontSizeLabel: "Font Size",
+    lineHeightLabel: "Line Height",
+    paragraphGapLabel: "Paragraph Gap",
+    formatHeading: "Formatting",
+    linkModeLabel: "Link Mode",
+    linkModeFootnote: "Footnote",
+    linkModeInline: "Inline",
+    linkModePlain: "Plain Text",
+    justifyLabel: "Justify body text",
+    justifyHint: "Align paragraph edges cleanly",
+    modifiedBadge: "Modified",
+    inspectorNote: "WeChat-safe inline CSS",
+    reset: "Reset",
+    formatCharCount: (n) => `${n} chars`,
+    formatLineCount: (n) => `${n} lines`,
+    statusReady: "Ready",
+    statusSampleLoaded: "Sample loaded",
+    statusReset: "Style reset to preset defaults",
+    statusSwitchedPreset: (name) => `Switched to ${name}`,
+    statusHtmlCopied: "HTML copied to clipboard",
+    statusRichCopied: "Rich text copied — paste directly into WeChat editor",
+    statusCopyFailed: "Copy failed — please check clipboard permissions"
   }
 };
 
@@ -180,6 +300,38 @@ const inspectorNote = document.querySelector("#inspectorNote");
 const presetGrid = document.querySelector("#presetGrid");
 const linkModeGroup = document.querySelector("#linkModeGroup");
 
+const uiTextNodes = {
+  brandSubtitle: document.querySelector("#brandSubtitle"),
+  sampleButtonLabel: document.querySelector("#sampleButtonLabel"),
+  copyHtmlLabel: document.querySelector("#copyHtmlLabel"),
+  copyRichLabel: document.querySelector("#copyRichLabel"),
+  editorPane: document.querySelector("#editorPane"),
+  editorPaneTitle: document.querySelector("#editorPaneTitle"),
+  previewPane: document.querySelector("#previewPane"),
+  previewPaneTitle: document.querySelector("#previewPaneTitle"),
+  previewDeviceBadge: document.querySelector("#previewDeviceBadge"),
+  deviceNavTitle: document.querySelector("#deviceNavTitle"),
+  inspectorPane: document.querySelector("#inspectorPane"),
+  stylePaneTitle: document.querySelector("#stylePaneTitle"),
+  presetCountBadge: document.querySelector("#presetCountBadge"),
+  presetsHeading: document.querySelector("#presetsHeading"),
+  paletteHeading: document.querySelector("#paletteHeading"),
+  accentLabel: document.querySelector("#accentLabel"),
+  bodyColorLabel: document.querySelector("#bodyColorLabel"),
+  typographyHeading: document.querySelector("#typographyHeading"),
+  fontSizeLabel: document.querySelector("#fontSizeLabel"),
+  lineHeightLabel: document.querySelector("#lineHeightLabel"),
+  paragraphGapLabel: document.querySelector("#paragraphGapLabel"),
+  formatHeading: document.querySelector("#formatHeading"),
+  linkModeLabel: document.querySelector("#linkModeLabel"),
+  linkModeFootnote: document.querySelector("#linkModeFootnote"),
+  linkModeInline: document.querySelector("#linkModeInline"),
+  linkModePlain: document.querySelector("#linkModePlain"),
+  justifyLabel: document.querySelector("#justifyLabel"),
+  justifyHint: document.querySelector("#justifyHint"),
+  resetButtonLabel: document.querySelector("#resetButtonLabel")
+};
+
 const controls = {
   accent: document.querySelector("#accentInput"),
   bodyColor: document.querySelector("#bodyColorInput"),
@@ -196,6 +348,8 @@ const controls = {
 
 const buttons = {
   sample: document.querySelector("#sampleButton"),
+  themeToggle: document.querySelector("#themeToggleButton"),
+  langToggle: document.querySelector("#langToggleButton"),
   copyHtml: document.querySelector("#copyHtmlButton"),
   copyRich: document.querySelector("#copyRichButton"),
   copyRichLabel: document.querySelector("#copyRichLabel"),
@@ -203,18 +357,27 @@ const buttons = {
 };
 
 const storageKey = "plain-wechat-md-state";
+const themeStorageKey = "plain-wechat-theme";
+const langStorageKey = "plain-wechat-lang";
 const styleVersion = "studio-v2-presets-2026-12-28";
 const legacyDefaultAccent = "#1f8a70";
 const legacyBodyColors = new Set(["#3f3f46", "#3d4047", "#30343b", "#3c3935"]);
 
+let currentTheme = loadTheme();
+let currentLang = loadLanguage();
 let state = loadState();
 let lastHtml = "";
 let isSyncingScroll = false;
+let copyRichFlashActive = false;
+let currentStatusSpec = { key: "statusReady", tone: "default", arg: null };
 
 init();
 
 function init() {
+  applyTheme(currentTheme, false);
   buildPresetCards();
+  applyLanguage(currentLang, false);
+
   markdownInput.value = state.markdown || sampleMarkdown;
   syncControlsFromState();
   render();
@@ -242,12 +405,22 @@ function init() {
   bindLinkModeGroup();
   bindLuminousPointer(buttons.copyRich);
 
+  buttons.themeToggle.addEventListener("click", () => {
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme, true);
+  });
+
+  buttons.langToggle.addEventListener("click", () => {
+    const nextLang = currentLang === "zh" ? "en" : "zh";
+    applyLanguage(nextLang, true);
+  });
+
   buttons.sample.addEventListener("click", () => {
     markdownInput.value = sampleMarkdown;
     state.markdown = sampleMarkdown;
     saveState();
     render();
-    setStatus("Sample loaded", "success");
+    setStatus("statusSampleLoaded", "success");
   });
 
   buttons.reset.addEventListener("click", () => {
@@ -262,11 +435,141 @@ function init() {
     syncControlsFromState();
     saveState();
     render();
-    setStatus("Style reset to preset defaults", "success");
+    setStatus("statusReset", "success");
   });
 
   buttons.copyHtml.addEventListener("click", copyHtml);
   buttons.copyRich.addEventListener("click", copyRichText);
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === themeStorageKey && (event.newValue === "light" || event.newValue === "dark")) {
+      applyTheme(event.newValue, false);
+    }
+    if (event.key === langStorageKey && (event.newValue === "zh" || event.newValue === "en")) {
+      applyLanguage(event.newValue, false);
+    }
+  });
+}
+
+function t() {
+  return i18n[currentLang] || i18n.zh;
+}
+
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch {
+    // Ignore storage access errors.
+  }
+  return "light";
+}
+
+function applyTheme(theme, persist) {
+  currentTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  if (schemeMeta) schemeMeta.content = currentTheme;
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = currentTheme === "dark" ? "#131417" : "#ffffff";
+
+  updateThemeButtonA11y();
+
+  if (persist) {
+    try {
+      localStorage.setItem(themeStorageKey, currentTheme);
+    } catch {
+      // Ignore storage access errors.
+    }
+  }
+}
+
+function updateThemeButtonA11y() {
+  if (!buttons.themeToggle) return;
+  const pack = t();
+  const label = currentTheme === "dark" ? pack.themeToLight : pack.themeToDark;
+  buttons.themeToggle.setAttribute("aria-label", label);
+  buttons.themeToggle.setAttribute("title", label);
+  buttons.themeToggle.setAttribute("aria-pressed", currentTheme === "dark" ? "true" : "false");
+}
+
+function loadLanguage() {
+  try {
+    const saved = localStorage.getItem(langStorageKey);
+    if (saved === "zh" || saved === "en") return saved;
+  } catch {
+    // Ignore storage access errors.
+  }
+  return "zh";
+}
+
+function applyLanguage(lang, persist) {
+  currentLang = lang === "en" ? "en" : "zh";
+  const pack = t();
+
+  document.documentElement.lang = pack.htmlLang;
+  document.title = pack.documentTitle;
+
+  uiTextNodes.brandSubtitle.textContent = pack.brandSubtitle;
+  uiTextNodes.sampleButtonLabel.textContent = pack.sample;
+  uiTextNodes.copyHtmlLabel.textContent = pack.copyHtml;
+  uiTextNodes.copyRichLabel.textContent = copyRichFlashActive ? pack.copied : pack.copyRich;
+
+  buttons.langToggle.textContent = pack.langToggleLabel;
+  buttons.langToggle.setAttribute("aria-label", pack.langToggleAria);
+  buttons.langToggle.setAttribute("title", pack.langToggleAria);
+  updateThemeButtonA11y();
+
+  uiTextNodes.editorPane.setAttribute("aria-label", pack.editorPaneAria);
+  uiTextNodes.editorPaneTitle.textContent = pack.editorTitle;
+  markdownInput.setAttribute("aria-label", pack.editorInputAria);
+  markdownInput.setAttribute("placeholder", pack.editorPlaceholder);
+
+  uiTextNodes.previewPane.setAttribute("aria-label", pack.previewPaneAria);
+  uiTextNodes.previewPaneTitle.textContent = pack.previewTitle;
+  uiTextNodes.previewDeviceBadge.textContent = pack.previewDeviceBadge;
+  uiTextNodes.deviceNavTitle.textContent = pack.deviceNavTitle;
+
+  uiTextNodes.inspectorPane.setAttribute("aria-label", pack.inspectorPaneAria);
+  uiTextNodes.stylePaneTitle.textContent = pack.styleTitle;
+  uiTextNodes.presetCountBadge.textContent = pack.presetCountBadge;
+  uiTextNodes.presetsHeading.textContent = pack.presetsHeading;
+  uiTextNodes.paletteHeading.textContent = pack.paletteHeading;
+  uiTextNodes.accentLabel.textContent = pack.accentLabel;
+  uiTextNodes.bodyColorLabel.textContent = pack.bodyColorLabel;
+  controls.accent.setAttribute("aria-label", pack.accentLabel);
+  controls.bodyColor.setAttribute("aria-label", pack.bodyColorLabel);
+
+  uiTextNodes.typographyHeading.textContent = pack.typographyHeading;
+  uiTextNodes.fontSizeLabel.textContent = pack.fontSizeLabel;
+  uiTextNodes.lineHeightLabel.textContent = pack.lineHeightLabel;
+  uiTextNodes.paragraphGapLabel.textContent = pack.paragraphGapLabel;
+
+  uiTextNodes.formatHeading.textContent = pack.formatHeading;
+  uiTextNodes.linkModeLabel.textContent = pack.linkModeLabel;
+  uiTextNodes.linkModeFootnote.textContent = pack.linkModeFootnote;
+  uiTextNodes.linkModeInline.textContent = pack.linkModeInline;
+  uiTextNodes.linkModePlain.textContent = pack.linkModePlain;
+  uiTextNodes.justifyLabel.textContent = pack.justifyLabel;
+  uiTextNodes.justifyHint.textContent = pack.justifyHint;
+
+  modifiedBadge.textContent = pack.modifiedBadge;
+  inspectorNote.textContent = pack.inspectorNote;
+  uiTextNodes.resetButtonLabel.textContent = pack.reset;
+
+  updatePresetCardCues();
+  updateCounters();
+  renderCurrentStatus();
+
+  if (persist) {
+    try {
+      localStorage.setItem(langStorageKey, currentLang);
+    } catch {
+      // Ignore storage access errors.
+    }
+  }
 }
 
 function buildPresetCards() {
@@ -294,7 +597,7 @@ function buildPresetCards() {
           <span class="preset-swatch-dot" aria-hidden="true"></span>
           <span class="preset-name">${escapeHtml(preset.name)}</span>
         </span>
-        <span class="preset-cue">${escapeHtml(preset.cue)}</span>
+        <span class="preset-cue">${escapeHtml(preset.cue[currentLang] || preset.cue.en)}</span>
       </span>
       <span class="preset-check" aria-hidden="true"></span>
     `;
@@ -302,6 +605,18 @@ function buildPresetCards() {
     button.addEventListener("click", () => selectPreset(id));
     button.addEventListener("keydown", (event) => handlePresetKeyDown(event, id));
     presetGrid.appendChild(button);
+  });
+}
+
+function updatePresetCardCues() {
+  const cards = presetGrid.querySelectorAll(".preset-card");
+  cards.forEach((card) => {
+    const preset = presets[card.dataset.presetId];
+    if (!preset) return;
+    const cueNode = card.querySelector(".preset-cue");
+    if (cueNode) {
+      cueNode.textContent = preset.cue[currentLang] || preset.cue.en;
+    }
   });
 }
 
@@ -340,7 +655,7 @@ function selectPreset(presetId) {
   syncControlsFromState();
   saveState();
   render();
-  setStatus(`Switched to ${presets[nextPreset].name}`);
+  setStatus("statusSwitchedPreset", "default", presets[nextPreset].name);
 }
 
 function bindLinkModeGroup() {
@@ -399,7 +714,6 @@ function loadState() {
     const base = presets[preset];
     const markdown = typeof saved.markdown === "string" ? saved.markdown : sampleMarkdown;
 
-    // Returning users migrating from removed legacy presets get fresh V2 defaults for that preset.
     if (mappedLegacyPreset && rawPreset !== "appso") {
       return {
         ...base,
@@ -409,7 +723,6 @@ function loadState() {
       };
     }
 
-    // Returning users on unknown/invalid preset keys fall back cleanly to Signal Orange.
     if (!isDirectPreset && !mappedLegacyPreset) {
       return {
         ...base,
@@ -419,7 +732,6 @@ function loadState() {
       };
     }
 
-    // Current presets or appso -> signal: preserve valid user-editable overrides.
     const next = {
       ...base,
       preset,
@@ -598,6 +910,15 @@ function updateOutputLabels() {
   syncSliderProgress(controls.paragraphGap, paragraphGapText);
 }
 
+function updateCounters() {
+  const text = markdownInput.value;
+  const charCount = text.length;
+  const lineCount = text ? text.split(/\r\n|\r|\n/).length : 0;
+  const pack = t();
+  wordCount.textContent = pack.formatCharCount(charCount);
+  editorLineCount.textContent = pack.formatLineCount(lineCount);
+}
+
 function render() {
   const context = {
     links: [],
@@ -607,12 +928,7 @@ function render() {
   preview.innerHTML = lastHtml;
   copyRoot.innerHTML = lastHtml;
 
-  const text = markdownInput.value;
-  const charCount = text.length;
-  const lineCount = text ? text.split(/\r\n|\r|\n/).length : 0;
-  wordCount.textContent = `${charCount} chars`;
-  editorLineCount.textContent = `${lineCount} lines`;
-
+  updateCounters();
   syncScrollPosition(markdownInput, previewScroller);
 }
 
@@ -1491,9 +1807,9 @@ function decodeHtml(value) {
 async function copyHtml() {
   try {
     await writePlainText(lastHtml);
-    setStatus("HTML copied to clipboard", "success");
+    setStatus("statusHtmlCopied", "success");
   } catch {
-    setStatus("Copy failed — please check clipboard permissions", "error");
+    setStatus("statusCopyFailed", "error");
   }
 }
 
@@ -1510,29 +1826,31 @@ async function copyRichText() {
         })
       ]);
       flashCopyRichSuccess();
-      setStatus("Rich text copied — paste directly into WeChat editor", "success");
+      setStatus("statusRichCopied", "success");
       return;
     }
     fallbackCopyNode(copyRoot);
     flashCopyRichSuccess();
-    setStatus("Rich text copied — paste directly into WeChat editor", "success");
+    setStatus("statusRichCopied", "success");
   } catch {
     try {
       fallbackCopyNode(copyRoot);
       flashCopyRichSuccess();
-      setStatus("Rich text copied — paste directly into WeChat editor", "success");
+      setStatus("statusRichCopied", "success");
     } catch {
-      setStatus("Copy failed — please check clipboard permissions", "error");
+      setStatus("statusCopyFailed", "error");
     }
   }
 }
 
 function flashCopyRichSuccess() {
   if (!buttons.copyRichLabel) return;
-  buttons.copyRichLabel.textContent = "Copied";
+  copyRichFlashActive = true;
+  buttons.copyRichLabel.textContent = t().copied;
   window.clearTimeout(flashCopyRichSuccess.timer);
   flashCopyRichSuccess.timer = window.setTimeout(() => {
-    buttons.copyRichLabel.textContent = "Copy Rich Text";
+    copyRichFlashActive = false;
+    buttons.copyRichLabel.textContent = t().copyRich;
   }, 1500);
 }
 
@@ -1562,12 +1880,22 @@ function fallbackCopyNode(node) {
   selection.removeAllRanges();
 }
 
-function setStatus(message, tone = "default") {
-  copyStatus.textContent = message;
-  copyStatus.dataset.tone = tone;
+function setStatus(key, tone = "default", arg = null) {
+  currentStatusSpec = { key, tone, arg };
+  renderCurrentStatus();
   window.clearTimeout(setStatus.timer);
-  setStatus.timer = window.setTimeout(() => {
-    copyStatus.textContent = "Ready";
-    copyStatus.dataset.tone = "default";
-  }, 2200);
+  if (key !== "statusReady") {
+    setStatus.timer = window.setTimeout(() => {
+      currentStatusSpec = { key: "statusReady", tone: "default", arg: null };
+      renderCurrentStatus();
+    }, 2200);
+  }
+}
+
+function renderCurrentStatus() {
+  const pack = t();
+  const entry = pack[currentStatusSpec.key];
+  const message = typeof entry === "function" ? entry(currentStatusSpec.arg) : entry || pack.statusReady;
+  copyStatus.textContent = message;
+  copyStatus.dataset.tone = currentStatusSpec.tone || "default";
 }
