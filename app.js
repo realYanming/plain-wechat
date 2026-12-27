@@ -1,7 +1,14 @@
 const defaultBodyColor = "#222222";
+const sansFontStack =
+  "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const serifFontStack =
+  "'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif";
 
 const presets = {
-  appso: {
+  signal: {
+    id: "signal",
+    name: "Signal Orange",
+    cue: "Plain accent H2 · Crisp rhythm",
     accent: "#FF4C00",
     bodyColor: defaultBodyColor,
     mutedColor: "#8b9098",
@@ -12,47 +19,107 @@ const presets = {
     paragraphGap: 17,
     justify: true,
     linkMode: "footnote",
-    heading: "plain"
+    heading: "plain",
+    quoteStyle: "card",
+    codeStyle: "soft",
+    dividerStyle: "short",
+    headingFont: sansFontStack,
+    inlineCodeStyle: "soft"
   },
-  notebook: {
-    accent: "#59636f",
+  swiss: {
+    id: "swiss",
+    name: "Swiss Mono",
+    cue: "Bottom-rule H2 · High-contrast mono",
+    accent: "#111111",
     bodyColor: defaultBodyColor,
-    mutedColor: "#858b94",
-    softBackground: "#f6f6f4",
-    lineColor: "#e3e3de",
+    mutedColor: "#71717a",
+    softBackground: "#f4f4f5",
+    lineColor: "#e4e4e7",
     fontSize: 15,
     lineHeight: 1.72,
     paragraphGap: 16,
     justify: true,
     linkMode: "footnote",
-    heading: "underline"
+    heading: "swiss-rule",
+    quoteStyle: "mono",
+    codeStyle: "mono",
+    dividerStyle: "hairline",
+    headingFont: sansFontStack,
+    inlineCodeStyle: "mono"
   },
-  product: {
-    accent: "#0d6efd",
+  forest: {
+    id: "forest",
+    name: "Forest Serif",
+    cue: "Serif headings · Warm paper quote",
+    accent: "#1F5E4B",
     bodyColor: defaultBodyColor,
-    mutedColor: "#7c838c",
-    softBackground: "#f3f7fb",
-    lineColor: "#dfe8f1",
+    mutedColor: "#7b807a",
+    softBackground: "#f7f5f0",
+    lineColor: "#e4dfd4",
     fontSize: 15,
-    lineHeight: 1.68,
+    lineHeight: 1.85,
+    paragraphGap: 18,
+    justify: true,
+    linkMode: "footnote",
+    heading: "serif",
+    quoteStyle: "paper",
+    codeStyle: "paper",
+    dividerStyle: "forest",
+    headingFont: serifFontStack,
+    inlineCodeStyle: "paper"
+  },
+  blueprint: {
+    id: "blueprint",
+    name: "Blueprint Tech",
+    cue: "Left-bar H2 · Left-aligned docs",
+    accent: "#1D4ED8",
+    bodyColor: defaultBodyColor,
+    mutedColor: "#64748b",
+    softBackground: "#f3f6fc",
+    lineColor: "#dbe4f3",
+    fontSize: 15,
+    lineHeight: 1.7,
     paragraphGap: 16,
     justify: false,
-    linkMode: "inline",
-    heading: "badge"
+    linkMode: "footnote",
+    heading: "left-bar",
+    quoteStyle: "tech",
+    codeStyle: "blueprint",
+    dividerStyle: "tech",
+    headingFont: sansFontStack,
+    inlineCodeStyle: "blueprint"
   },
-  calm: {
-    accent: "#9a5b34",
+  newspaper: {
+    id: "newspaper",
+    name: "Newspaper Ink",
+    cue: "Editorial rules · Warm column",
+    accent: "#B42318",
     bodyColor: defaultBodyColor,
-    mutedColor: "#8a8178",
-    softBackground: "#faf7f2",
-    lineColor: "#ebe2d7",
-    fontSize: 16,
-    lineHeight: 1.8,
-    paragraphGap: 20,
+    mutedColor: "#78716c",
+    softBackground: "#f8f6f2",
+    lineColor: "#e5e0d8",
+    fontSize: 15,
+    lineHeight: 1.78,
+    paragraphGap: 18,
     justify: true,
-    linkMode: "plain",
-    heading: "serifless"
+    linkMode: "footnote",
+    heading: "editorial",
+    quoteStyle: "editorial",
+    codeStyle: "editorial",
+    dividerStyle: "double",
+    headingFont: sansFontStack,
+    inlineCodeStyle: "editorial"
   }
+};
+
+const presetOrder = ["signal", "swiss", "forest", "blueprint", "newspaper"];
+const defaultPresetId = "signal";
+const validLinkModes = new Set(["footnote", "inline", "plain"]);
+const legacyPresetMap = {
+  appso: "signal",
+  notebook: "swiss",
+  product: "blueprint",
+  calm: "forest"
 };
 
 const sampleMarkdown = `# 一个不浮夸的公众号排版工具
@@ -61,25 +128,39 @@ const sampleMarkdown = `# 一个不浮夸的公众号排版工具
 
 真正能长期使用的公众号样式，应该先解决三件事：**可读、稳定、复制后不崩**。
 
-## 为什么要自己做
+## 为什么要做 PlainWeChat
 
 很多 Markdown 转公众号工具的问题不是不能用，而是默认样式太用力。标题像海报，引用像广告条，正文反而被挤到后面。
 
 > 好的公众号排版不是抢正文的戏，而是帮读者顺着逻辑往下读。
 
-### 第一版应该保留的功能
+### 五套预设，各自成篇
 
-- Markdown 实时预览
-- APPSO-like 清爽默认样式
-- 链接自动转脚注
-- 一键复制富文本到公众号后台
-- 可调字号、行高、强调色和段落间距
+- **Signal Orange**：高辨识度橙色强调与清爽无装饰标题
+- **Swiss Mono**：纯黑对比与细底线章节标题，适合克制长文
+- **Forest Serif**：系统衬线标题配暖纸引用块，适合深度阅读
+- **Blueprint Tech**：左对齐正文与工程蓝竖条标题，适合技术教程
+- **Newspaper Ink**：专栏上下细线与暖灰引文，适合评论和周刊
 
-### 我会怎么用它
+- [x] Markdown 实时预览与双向滚动联动
+- [x] 一键复制微信公众号富文本与行内 HTML
+- [ ] 发布前在公众号后台做一次最终检查
 
-写完文章后，把 Markdown 粘进左侧，右侧直接看移动端效果。确认节奏没问题，再复制富文本。
+### 写作与发布流程
 
-如果文章里有链接，比如 [APPSO](https://mp.weixin.qq.com/) 或 [md2wechat](https://www.md2wechat.cn/)，可以自动收到底部，正文更干净。
+写完文章后，把 Markdown 粘进左侧，中间直接看移动端阅读效果，右侧切换预设或微调字号与行高。
+
+\`\`\`
+请将这篇长文拆成 3 个清晰章节，保留核心观点与数据，每段不超过 4 行，适配手机端快速阅读。
+\`\`\`
+
+| 语法元素 | 排版原则 | 适用场景 |
+| --- | --- | --- |
+| 章节标题 | 清晰层级、不过度装饰 | 长文结构导航 |
+| 引用与提示 | 轻底色、明确边界 | 观点摘录与提醒 |
+| 链接脚注 | 正文留编号、文末收口 | 公众号外链参考 |
+
+如果文章里有外部链接，比如 [PlainWeChat](https://github.com/realYanming/plain-wechat) 或 [Markdown Guide](https://www.markdownguide.org/)，可以自动收到底部，让正文更干净。
 
 ---
 
@@ -90,16 +171,23 @@ const preview = document.querySelector("#wechatPreview");
 const previewScroller = document.querySelector(".phone-preview");
 const copyRoot = document.querySelector("#copyRoot");
 const wordCount = document.querySelector("#wordCount");
+const editorLineCount = document.querySelector("#editorLineCount");
+const activePresetDot = document.querySelector("#activePresetDot");
+const activePresetLabel = document.querySelector("#activePresetLabel");
 const copyStatus = document.querySelector("#copyStatus");
+const modifiedBadge = document.querySelector("#modifiedBadge");
+const inspectorNote = document.querySelector("#inspectorNote");
+const presetGrid = document.querySelector("#presetGrid");
+const linkModeGroup = document.querySelector("#linkModeGroup");
 
 const controls = {
-  preset: document.querySelector("#presetSelect"),
   accent: document.querySelector("#accentInput"),
   bodyColor: document.querySelector("#bodyColorInput"),
+  accentHex: document.querySelector("#accentHex"),
+  bodyColorHex: document.querySelector("#bodyColorHex"),
   fontSize: document.querySelector("#fontSizeInput"),
   lineHeight: document.querySelector("#lineHeightInput"),
   paragraphGap: document.querySelector("#paragraphGapInput"),
-  linkMode: document.querySelector("#linkModeSelect"),
   justify: document.querySelector("#justifyInput"),
   fontSizeValue: document.querySelector("#fontSizeValue"),
   lineHeightValue: document.querySelector("#lineHeightValue"),
@@ -110,13 +198,14 @@ const buttons = {
   sample: document.querySelector("#sampleButton"),
   copyHtml: document.querySelector("#copyHtmlButton"),
   copyRich: document.querySelector("#copyRichButton"),
+  copyRichLabel: document.querySelector("#copyRichLabel"),
   reset: document.querySelector("#resetButton")
 };
 
 const storageKey = "plain-wechat-md-state";
-const styleVersion = "appso-body-222222-2026-07-10";
-const oldAppsoAccent = "#1f8a70";
-const oldBodyColors = new Set(["#3f3f46", "#3d4047", "#30343b", "#3c3935"]);
+const styleVersion = "studio-v2-presets-2026-12-28";
+const legacyDefaultAccent = "#1f8a70";
+const legacyBodyColors = new Set(["#3f3f46", "#3d4047", "#30343b", "#3c3935"]);
 
 let state = loadState();
 let lastHtml = "";
@@ -125,6 +214,7 @@ let isSyncingScroll = false;
 init();
 
 function init() {
+  buildPresetCards();
   markdownInput.value = state.markdown || sampleMarkdown;
   syncControlsFromState();
   render();
@@ -136,51 +226,238 @@ function init() {
     render();
   });
 
-  Object.entries(controls).forEach(([key, element]) => {
-    if (!element || key.endsWith("Value")) return;
+  [
+    controls.accent,
+    controls.bodyColor,
+    controls.fontSize,
+    controls.lineHeight,
+    controls.paragraphGap,
+    controls.justify
+  ].forEach((element) => {
+    if (!element) return;
     element.addEventListener("input", handleControlChange);
     element.addEventListener("change", handleControlChange);
   });
+
+  bindLinkModeGroup();
+  bindLuminousPointer(buttons.copyRich);
 
   buttons.sample.addEventListener("click", () => {
     markdownInput.value = sampleMarkdown;
     state.markdown = sampleMarkdown;
     saveState();
     render();
-    setStatus("Sample loaded");
+    setStatus("Sample loaded", "success");
   });
 
   buttons.reset.addEventListener("click", () => {
     const markdown = state.markdown;
+    const currentPreset = presets[state.preset] ? state.preset : defaultPresetId;
     state = {
-      preset: "appso",
-      ...presets.appso,
+      ...presets[currentPreset],
+      preset: currentPreset,
       styleVersion,
       markdown
     };
     syncControlsFromState();
     saveState();
     render();
-    setStatus("Style reset");
+    setStatus("Style reset to preset defaults", "success");
   });
 
   buttons.copyHtml.addEventListener("click", copyHtml);
   buttons.copyRich.addEventListener("click", copyRichText);
 }
 
+function buildPresetCards() {
+  presetGrid.innerHTML = "";
+  presetOrder.forEach((id) => {
+    const preset = presets[id];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "preset-card";
+    button.setAttribute("role", "radio");
+    button.setAttribute("aria-checked", "false");
+    button.dataset.presetId = id;
+    button.style.setProperty("--swatch", preset.accent);
+
+    button.innerHTML = `
+      <span class="preset-thumb" data-style="${escapeAttribute(preset.heading)}" aria-hidden="true">
+        <span class="preset-thumb-h2"></span>
+        <span class="preset-thumb-lines">
+          <span class="preset-thumb-line"></span>
+          <span class="preset-thumb-line short"></span>
+        </span>
+      </span>
+      <span class="preset-meta">
+        <span class="preset-name-row">
+          <span class="preset-swatch-dot" aria-hidden="true"></span>
+          <span class="preset-name">${escapeHtml(preset.name)}</span>
+        </span>
+        <span class="preset-cue">${escapeHtml(preset.cue)}</span>
+      </span>
+      <span class="preset-check" aria-hidden="true"></span>
+    `;
+
+    button.addEventListener("click", () => selectPreset(id));
+    button.addEventListener("keydown", (event) => handlePresetKeyDown(event, id));
+    presetGrid.appendChild(button);
+  });
+}
+
+function handlePresetKeyDown(event, currentId) {
+  const idx = presetOrder.indexOf(currentId);
+  if (idx === -1) return;
+
+  let nextIdx = null;
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    nextIdx = (idx + 1) % presetOrder.length;
+  } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    nextIdx = (idx - 1 + presetOrder.length) % presetOrder.length;
+  } else if (event.key === "Home") {
+    nextIdx = 0;
+  } else if (event.key === "End") {
+    nextIdx = presetOrder.length - 1;
+  }
+
+  if (nextIdx === null) return;
+  event.preventDefault();
+  const nextId = presetOrder[nextIdx];
+  selectPreset(nextId);
+  const nextBtn = presetGrid.querySelector(`[data-preset-id="${nextId}"]`);
+  if (nextBtn) nextBtn.focus();
+}
+
+function selectPreset(presetId) {
+  const nextPreset = presets[presetId] ? presetId : defaultPresetId;
+  const markdown = state.markdown;
+  state = {
+    ...presets[nextPreset],
+    preset: nextPreset,
+    styleVersion,
+    markdown
+  };
+  syncControlsFromState();
+  saveState();
+  render();
+  setStatus(`Switched to ${presets[nextPreset].name}`);
+}
+
+function bindLinkModeGroup() {
+  const buttonsList = Array.from(linkModeGroup.querySelectorAll("[data-link-mode]"));
+  buttonsList.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.linkMode;
+      if (!validLinkModes.has(mode)) return;
+      state.linkMode = mode;
+      syncLinkModeButtons();
+      syncModifiedBadge();
+      saveState();
+      render();
+    });
+
+    btn.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const nextIdx =
+        event.key === "ArrowRight"
+          ? (idx + 1) % buttonsList.length
+          : (idx - 1 + buttonsList.length) % buttonsList.length;
+      const target = buttonsList[nextIdx];
+      state.linkMode = target.dataset.linkMode;
+      syncLinkModeButtons();
+      syncModifiedBadge();
+      saveState();
+      render();
+      target.focus();
+    });
+  });
+}
+
+function bindLuminousPointer(button) {
+  if (!button) return;
+  button.addEventListener("pointermove", (event) => {
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty("--mx", `${Math.round(event.clientX - rect.left)}px`);
+    button.style.setProperty("--my", `${Math.round(event.clientY - rect.top)}px`);
+  });
+}
+
 function loadState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (!saved) return defaultState();
-    const preset = saved.preset && presets[saved.preset] ? saved.preset : "appso";
-    const migrated = { ...saved, preset };
-    if (preset === "appso" && (!saved.styleVersion || String(saved.accent).toLowerCase() === oldAppsoAccent)) {
-      migrated.accent = presets.appso.accent;
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return defaultState();
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object") return defaultState();
+
+    const rawPreset = typeof saved.preset === "string" ? saved.preset : "";
+    const isDirectPreset = Boolean(presets[rawPreset]);
+    const mappedLegacyPreset = legacyPresetMap[rawPreset];
+    const preset = isDirectPreset
+      ? rawPreset
+      : mappedLegacyPreset || defaultPresetId;
+    const base = presets[preset];
+    const markdown = typeof saved.markdown === "string" ? saved.markdown : sampleMarkdown;
+
+    // Returning users migrating from removed legacy presets get fresh V2 defaults for that preset.
+    if (mappedLegacyPreset && rawPreset !== "appso") {
+      return {
+        ...base,
+        preset,
+        markdown,
+        styleVersion
+      };
     }
-    if (!saved.styleVersion || oldBodyColors.has(String(saved.bodyColor).toLowerCase())) {
-      migrated.bodyColor = defaultBodyColor;
+
+    // Returning users on unknown/invalid preset keys fall back cleanly to Signal Orange.
+    if (!isDirectPreset && !mappedLegacyPreset) {
+      return {
+        ...base,
+        preset,
+        markdown,
+        styleVersion
+      };
     }
-    return { ...presets[preset], ...migrated, preset, styleVersion };
+
+    // Current presets or appso -> signal: preserve valid user-editable overrides.
+    const next = {
+      ...base,
+      preset,
+      markdown,
+      styleVersion
+    };
+
+    if (isValidHexColor(saved.accent)) {
+      const savedAccent = saved.accent.toLowerCase();
+      if (!(rawPreset === "appso" && savedAccent === legacyDefaultAccent)) {
+        next.accent = saved.accent;
+      }
+    }
+
+    if (isValidHexColor(saved.bodyColor)) {
+      const savedBody = saved.bodyColor.toLowerCase();
+      if (!(rawPreset === "appso" && legacyBodyColors.has(savedBody))) {
+        next.bodyColor = saved.bodyColor;
+      }
+    }
+
+    if (Number.isFinite(Number(saved.fontSize))) {
+      next.fontSize = clamp(Number(saved.fontSize), 14, 17);
+    }
+    if (Number.isFinite(Number(saved.lineHeight))) {
+      next.lineHeight = clamp(Math.round(Number(saved.lineHeight) * 20) / 20, 1.55, 1.9);
+    }
+    if (Number.isFinite(Number(saved.paragraphGap))) {
+      next.paragraphGap = clamp(Math.round(Number(saved.paragraphGap)), 12, 24);
+    }
+    if (validLinkModes.has(saved.linkMode)) {
+      next.linkMode = saved.linkMode;
+    }
+    if (typeof saved.justify === "boolean") {
+      next.justify = saved.justify;
+    }
+
+    return next;
   } catch {
     return defaultState();
   }
@@ -188,57 +465,137 @@ function loadState() {
 
 function saveState() {
   state.styleVersion = styleVersion;
-  localStorage.setItem(storageKey, JSON.stringify(state));
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        preset: state.preset,
+        accent: state.accent,
+        bodyColor: state.bodyColor,
+        fontSize: state.fontSize,
+        lineHeight: state.lineHeight,
+        paragraphGap: state.paragraphGap,
+        linkMode: state.linkMode,
+        justify: state.justify,
+        markdown: state.markdown,
+        styleVersion
+      })
+    );
+  } catch {
+    // Ignore storage quota or private-mode errors.
+  }
 }
 
 function defaultState() {
-  return { preset: "appso", ...presets.appso, markdown: sampleMarkdown, styleVersion };
+  return {
+    ...presets[defaultPresetId],
+    preset: defaultPresetId,
+    markdown: sampleMarkdown,
+    styleVersion
+  };
+}
+
+function isValidHexColor(value) {
+  return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value.trim());
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
 }
 
 function syncControlsFromState() {
-  controls.preset.value = state.preset;
   controls.accent.value = state.accent;
   controls.bodyColor.value = state.bodyColor;
-  controls.fontSize.value = state.fontSize;
-  controls.lineHeight.value = state.lineHeight;
-  controls.paragraphGap.value = state.paragraphGap;
-  controls.linkMode.value = state.linkMode;
-  controls.justify.checked = state.justify;
+  controls.accentHex.textContent = state.accent.toUpperCase();
+  controls.bodyColorHex.textContent = state.bodyColor.toUpperCase();
+  controls.fontSize.value = String(state.fontSize);
+  controls.lineHeight.value = String(state.lineHeight);
+  controls.paragraphGap.value = String(state.paragraphGap);
+  controls.justify.checked = Boolean(state.justify);
+
+  syncPresetCards();
+  syncLinkModeButtons();
   updateOutputLabels();
-  document.documentElement.style.setProperty("--accent", state.accent);
+  syncModifiedBadge();
+
+  document.documentElement.style.setProperty("--active-accent", state.accent);
+  const presetInfo = presets[state.preset] || presets[defaultPresetId];
+  activePresetLabel.textContent = presetInfo.name;
+  activePresetDot.style.background = state.accent;
 }
 
-function handleControlChange(event) {
-  const id = event.target.id;
-  if (id === "presetSelect") {
-    const markdown = state.markdown;
-    const nextPreset = controls.preset.value;
-    state = {
-      preset: nextPreset,
-      ...presets[nextPreset],
-      styleVersion,
-      markdown
-    };
-    syncControlsFromState();
-  } else {
-    state.accent = controls.accent.value;
-    state.bodyColor = controls.bodyColor.value;
-    state.fontSize = Number(controls.fontSize.value);
-    state.lineHeight = Number(controls.lineHeight.value);
-    state.paragraphGap = Number(controls.paragraphGap.value);
-    state.linkMode = controls.linkMode.value;
-    state.justify = controls.justify.checked;
-    document.documentElement.style.setProperty("--accent", state.accent);
-    updateOutputLabels();
-  }
+function syncPresetCards() {
+  const cards = presetGrid.querySelectorAll(".preset-card");
+  cards.forEach((card) => {
+    const active = card.dataset.presetId === state.preset;
+    card.setAttribute("aria-checked", active ? "true" : "false");
+    card.tabIndex = active ? 0 : -1;
+  });
+}
+
+function syncLinkModeButtons() {
+  const items = linkModeGroup.querySelectorAll("[data-link-mode]");
+  items.forEach((btn) => {
+    const active = btn.dataset.linkMode === state.linkMode;
+    btn.setAttribute("aria-checked", active ? "true" : "false");
+    btn.tabIndex = active ? 0 : -1;
+  });
+}
+
+function syncSliderProgress(input, displayText) {
+  if (!input) return;
+  input.style.setProperty("--attr-min", input.min || "0");
+  input.style.setProperty("--attr-max", input.max || "100");
+  input.style.setProperty("--control-value", input.value);
+  input.setAttribute("aria-valuetext", displayText);
+}
+
+function syncModifiedBadge() {
+  const base = presets[state.preset] || presets[defaultPresetId];
+  const modified =
+    state.accent.toLowerCase() !== base.accent.toLowerCase() ||
+    state.bodyColor.toLowerCase() !== base.bodyColor.toLowerCase() ||
+    Number(state.fontSize) !== base.fontSize ||
+    Math.abs(Number(state.lineHeight) - base.lineHeight) > 0.001 ||
+    Number(state.paragraphGap) !== base.paragraphGap ||
+    state.linkMode !== base.linkMode ||
+    Boolean(state.justify) !== Boolean(base.justify);
+
+  modifiedBadge.hidden = !modified;
+  inspectorNote.hidden = modified;
+}
+
+function handleControlChange() {
+  state.accent = controls.accent.value;
+  state.bodyColor = controls.bodyColor.value;
+  state.fontSize = Number(controls.fontSize.value);
+  state.lineHeight = Number(controls.lineHeight.value);
+  state.paragraphGap = Number(controls.paragraphGap.value);
+  state.justify = controls.justify.checked;
+
+  controls.accentHex.textContent = state.accent.toUpperCase();
+  controls.bodyColorHex.textContent = state.bodyColor.toUpperCase();
+  document.documentElement.style.setProperty("--active-accent", state.accent);
+  activePresetDot.style.background = state.accent;
+
+  updateOutputLabels();
+  syncModifiedBadge();
   saveState();
   render();
 }
 
 function updateOutputLabels() {
-  controls.fontSizeValue.value = `${state.fontSize}px`;
-  controls.lineHeightValue.value = String(state.lineHeight);
-  controls.paragraphGapValue.value = `${state.paragraphGap}px`;
+  const fontSizeText = `${state.fontSize}px`;
+  const lineHeightText = Number(state.lineHeight).toFixed(2).replace(/0$/, "");
+  const paragraphGapText = `${state.paragraphGap}px`;
+
+  controls.fontSizeValue.value = fontSizeText;
+  controls.lineHeightValue.value = lineHeightText;
+  controls.paragraphGapValue.value = paragraphGapText;
+
+  syncSliderProgress(controls.fontSize, fontSizeText);
+  syncSliderProgress(controls.lineHeight, lineHeightText);
+  syncSliderProgress(controls.paragraphGap, paragraphGapText);
 }
 
 function render() {
@@ -249,8 +606,13 @@ function render() {
   lastHtml = buildWechatHtml(markdownInput.value, state, context);
   preview.innerHTML = lastHtml;
   copyRoot.innerHTML = lastHtml;
-  const charCount = markdownInput.value.length;
+
+  const text = markdownInput.value;
+  const charCount = text.length;
+  const lineCount = text ? text.split(/\r\n|\r|\n/).length : 0;
   wordCount.textContent = `${charCount} chars`;
+  editorLineCount.textContent = `${lineCount} lines`;
+
   syncScrollPosition(markdownInput, previewScroller);
 }
 
@@ -285,7 +647,7 @@ function buildWechatHtml(markdown, settings, context) {
     "padding": "22px 18px 30px",
     "background": "#ffffff",
     "color": settings.bodyColor,
-    "font-family": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "font-family": sansFontStack,
     "font-size": `${settings.fontSize}px`,
     "line-height": settings.lineHeight
   })}">${content}${footnotes}</section>`;
@@ -387,13 +749,13 @@ function parseMarkdown(markdown) {
       continue;
     }
 
-    const paragraph = [trimmed];
+    const paragraphLines = [trimmed];
     index += 1;
     while (index < lines.length && lines[index].trim() && !startsBlock(lines, index)) {
-      paragraph.push(lines[index].trim());
+      paragraphLines.push(lines[index].trim());
       index += 1;
     }
-    tokens.push({ type: "paragraph", text: paragraph.join(" ") });
+    tokens.push({ type: "paragraph", text: paragraphLines.join(" ") });
   }
 
   return tokens;
@@ -422,7 +784,7 @@ function isTableStart(lines, index) {
 
 function parseTable(tableLines) {
   const rows = tableLines
-    .filter((line, index) => index !== 1)
+    .filter((_, index) => index !== 1)
     .map((line) => splitTableRow(line));
   return {
     type: "table",
@@ -458,13 +820,7 @@ function renderToken(token, settings, context) {
     case "image":
       return renderImage(token, settings);
     case "hr":
-      return `<section style="${styleObject({
-        "margin": "30px auto",
-        "width": "34px",
-        "height": "1px",
-        "background": settings.lineColor,
-        "line-height": "1px"
-      })}"></section>`;
+      return renderDivider(settings);
     case "code":
       return renderCode(token, settings);
     case "table":
@@ -474,13 +830,124 @@ function renderToken(token, settings, context) {
   }
 }
 
+function renderDivider(settings) {
+  if (settings.dividerStyle === "hairline") {
+    return `<section style="${styleObject({
+      "margin": "28px 0",
+      "width": "100%",
+      "height": "1px",
+      "background": settings.lineColor,
+      "line-height": "1px"
+    })}"></section>`;
+  }
+
+  if (settings.dividerStyle === "forest") {
+    return `<section style="${styleObject({
+      "margin": "32px auto",
+      "width": "48px",
+      "height": "1px",
+      "background": "#b9cbc3",
+      "line-height": "1px"
+    })}"></section>`;
+  }
+
+  if (settings.dividerStyle === "tech") {
+    return `<section style="${styleObject({
+      "margin": "28px auto",
+      "width": "36px",
+      "height": "2px",
+      "background": "#cbd5e1",
+      "line-height": "2px"
+    })}"></section>`;
+  }
+
+  if (settings.dividerStyle === "double") {
+    return `<section style="${styleObject({
+      "margin": "30px auto",
+      "width": "52px",
+      "height": "3px",
+      "border-top": "1px solid #d6cfc5",
+      "border-bottom": "1px solid #d6cfc5",
+      "line-height": "1px"
+    })}"></section>`;
+  }
+
+  return `<section style="${styleObject({
+    "margin": "30px auto",
+    "width": "34px",
+    "height": "1px",
+    "background": settings.lineColor,
+    "line-height": "1px"
+  })}"></section>`;
+}
+
 function renderHeading(token, settings, context) {
   const text = renderInline(token.text, settings, context);
+  const headingFont = settings.headingFont || sansFontStack;
+
   if (token.level <= 1) {
+    if (settings.heading === "swiss-rule") {
+      return `<h1 style="${styleObject({
+        "margin": "4px 0 24px",
+        "padding": "0",
+        "color": "#111111",
+        "font-family": headingFont,
+        "font-size": "22px",
+        "font-weight": "600",
+        "line-height": "1.35",
+        "letter-spacing": "0.02em",
+        "text-align": "left"
+      })}">${text}</h1>`;
+    }
+
+    if (settings.heading === "serif") {
+      return `<h1 style="${styleObject({
+        "margin": "4px 0 24px",
+        "padding": "0",
+        "color": "#162922",
+        "font-family": headingFont,
+        "font-size": "23px",
+        "font-weight": "600",
+        "line-height": "1.4",
+        "letter-spacing": "0.03em",
+        "text-align": "left"
+      })}">${text}</h1>`;
+    }
+
+    if (settings.heading === "left-bar") {
+      return `<h1 style="${styleObject({
+        "margin": "4px 0 24px",
+        "padding": "0",
+        "color": "#0f172a",
+        "font-family": headingFont,
+        "font-size": "22px",
+        "font-weight": "600",
+        "line-height": "1.35",
+        "letter-spacing": "0",
+        "text-align": "left"
+      })}">${text}</h1>`;
+    }
+
+    if (settings.heading === "editorial") {
+      return `<h1 style="${styleObject({
+        "margin": "4px 0 24px",
+        "padding": "0 0 14px",
+        "border-bottom": `1px solid ${settings.lineColor}`,
+        "color": "#1c1917",
+        "font-family": headingFont,
+        "font-size": "23px",
+        "font-weight": "600",
+        "line-height": "1.38",
+        "letter-spacing": "0.01em",
+        "text-align": "left"
+      })}">${text}</h1>`;
+    }
+
     return `<h1 style="${styleObject({
       "margin": "4px 0 24px",
       "padding": "0",
       "color": "#17191f",
+      "font-family": headingFont,
       "font-size": "22px",
       "font-weight": "500",
       "line-height": "1.35",
@@ -490,51 +957,87 @@ function renderHeading(token, settings, context) {
   }
 
   if (token.level === 2) {
-    if (settings.heading === "badge") {
-      return `<section style="${styleObject({ "margin": "34px 0 16px", "padding": "0" })}"><span style="${styleObject({
-        "display": "inline-block",
-        "padding": "5px 10px",
-        "border-radius": "4px",
-        "background": settings.accent,
-        "color": "#ffffff",
-        "font-size": "17px",
-        "font-weight": "500",
-        "line-height": "1.4"
-      })}">${text}</span></section>`;
+    if (settings.heading === "swiss-rule") {
+      return `<h2 style="${styleObject({
+        "margin": "34px 0 16px",
+        "padding": "0 0 8px",
+        "border-bottom": `1px solid ${settings.accent}`,
+        "color": settings.accent,
+        "font-family": headingFont,
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "1.45",
+        "letter-spacing": "0.02em",
+        "text-align": "left"
+      })}">${text}</h2>`;
     }
 
-    const borderSide = settings.heading === "underline" ? "border-bottom" : "none";
-    const headingStyle =
-      borderSide === "none"
-        ? {
-            "margin": "34px 0 16px",
-            "padding": "0",
-            "color": settings.accent,
-            "font-size": "18px",
-            "font-weight": "500",
-            "line-height": "1.45",
-            "text-align": "left"
-          }
-        : {
-            "margin": "34px 0 16px",
-            "padding": "0 0 9px",
-            "border-bottom": `1px solid ${settings.lineColor}`,
-            "color": "#1f2229",
-            "font-size": "18px",
-            "font-weight": "500",
-            "line-height": "1.45",
-            "text-align": "left"
-          };
-    return `<h2 style="${styleObject(headingStyle)}">${text}</h2>`;
+    if (settings.heading === "serif") {
+      return `<h2 style="${styleObject({
+        "margin": "36px 0 16px",
+        "padding": "0",
+        "color": settings.accent,
+        "font-family": headingFont,
+        "font-size": "19px",
+        "font-weight": "600",
+        "line-height": "1.45",
+        "letter-spacing": "0.02em",
+        "text-align": "left"
+      })}">${text}</h2>`;
+    }
+
+    if (settings.heading === "left-bar") {
+      return `<h2 style="${styleObject({
+        "margin": "34px 0 16px",
+        "padding": "1px 0 1px 11px",
+        "border-left": `3px solid ${settings.accent}`,
+        "color": "#0f172a",
+        "font-family": headingFont,
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "1.4",
+        "letter-spacing": "0",
+        "text-align": "left"
+      })}">${text}</h2>`;
+    }
+
+    if (settings.heading === "editorial") {
+      return `<h2 style="${styleObject({
+        "margin": "34px 0 16px",
+        "padding": "8px 0",
+        "border-top": `1px solid ${settings.lineColor}`,
+        "border-bottom": `1px solid ${settings.lineColor}`,
+        "color": settings.accent,
+        "font-family": headingFont,
+        "font-size": "18px",
+        "font-weight": "600",
+        "line-height": "1.45",
+        "letter-spacing": "0.02em",
+        "text-align": "left"
+      })}">${text}</h2>`;
+    }
+
+    return `<h2 style="${styleObject({
+      "margin": "34px 0 16px",
+      "padding": "0",
+      "color": settings.accent,
+      "font-family": headingFont,
+      "font-size": "18px",
+      "font-weight": "500",
+      "line-height": "1.45",
+      "text-align": "left"
+    })}">${text}</h2>`;
   }
 
   return `<h3 style="${styleObject({
     "margin": "28px 0 12px",
     "padding": "0",
     "color": settings.accent,
-    "font-size": "16px",
-    "font-weight": "500",
+    "font-family": headingFont,
+    "font-size": settings.heading === "swiss-rule" ? "15px" : "16px",
+    "font-weight": settings.heading === "plain" ? "500" : "600",
     "line-height": "1.5",
+    "letter-spacing": settings.heading === "swiss-rule" ? "0.02em" : "0",
     "text-align": "left"
   })}">${text}</h3>`;
 }
@@ -591,10 +1094,21 @@ function stripQuoteMarker(line, type) {
   return line;
 }
 
-function quoteContainerStyle(settings, type) {
-  if (type === "warning") {
+function quoteContainerStyle(settings) {
+  if (settings.quoteStyle === "mono") {
     return {
       "padding": "14px 15px 6px",
+      "border": `1px solid ${settings.lineColor}`,
+      "border-left": `2px solid ${settings.accent}`,
+      "border-radius": "2px",
+      "background": settings.softBackground,
+      "color": settings.bodyColor
+    };
+  }
+
+  if (settings.quoteStyle === "paper") {
+    return {
+      "padding": "15px 16px 7px",
       "border": `1px solid ${settings.lineColor}`,
       "border-radius": "6px",
       "background": settings.softBackground,
@@ -602,11 +1116,22 @@ function quoteContainerStyle(settings, type) {
     };
   }
 
-  if (type === "tip" || type === "summary") {
+  if (settings.quoteStyle === "tech") {
     return {
       "padding": "14px 15px 6px",
       "border": `1px solid ${settings.lineColor}`,
-      "border-radius": "6px",
+      "border-left": `3px solid ${settings.accent}`,
+      "border-radius": "4px",
+      "background": settings.softBackground,
+      "color": settings.bodyColor
+    };
+  }
+
+  if (settings.quoteStyle === "editorial") {
+    return {
+      "padding": "14px 16px 6px",
+      "border-top": "1px solid #d6cfc5",
+      "border-bottom": "1px solid #d6cfc5",
       "background": settings.softBackground,
       "color": settings.bodyColor
     };
@@ -624,21 +1149,19 @@ function quoteContainerStyle(settings, type) {
 function renderList(token, settings, context) {
   const tag = token.ordered ? "ol" : "ul";
   const items = token.items
-    .map(
-      (item) => {
-        const task = item.match(/^\[([ xX])\]\s+(.+)$/);
-        const itemHtml = task
-          ? `${renderCheckbox(task[1], settings)}${renderInline(task[2], settings, context)}`
-          : renderInline(item, settings, context);
-        return `<li style="${styleObject({
-          "margin": "0 0 8px",
-          "padding": "0 0 0 2px",
-          "color": settings.bodyColor,
-          "font-size": `${settings.fontSize}px`,
-          "line-height": settings.lineHeight
-        })}">${itemHtml}</li>`;
-      }
-    )
+    .map((item) => {
+      const task = item.match(/^\[([ xX])\]\s+(.+)$/);
+      const itemHtml = task
+        ? `${renderCheckbox(task[1], settings)}${renderInline(task[2], settings, context)}`
+        : renderInline(item, settings, context);
+      return `<li style="${styleObject({
+        "margin": "0 0 8px",
+        "padding": "0 0 0 2px",
+        "color": settings.bodyColor,
+        "font-size": `${settings.fontSize}px`,
+        "line-height": settings.lineHeight
+      })}">${itemHtml}</li>`;
+    })
     .join("");
   return `<${tag} style="${styleObject({
     "margin": `0 0 ${settings.paragraphGap + 4}px`,
@@ -654,11 +1177,21 @@ function renderCheckbox(mark, settings) {
     "width": "13px",
     "height": "13px",
     "margin": "0 6px 0 0",
-    "border": "1px solid #c8c8c2",
-    "border-radius": "3px",
+    "border": checked ? `1px solid ${settings.accent}` : "1px solid #c8c8c2",
+    "border-radius": settings.codeStyle === "mono" ? "2px" : "3px",
     "background": checked ? settings.accent : "#ffffff",
     "vertical-align": "-2px"
-  })}">${checked ? `<span style="${styleObject({ "display": "block", "color": "#ffffff", "font-size": "10px", "line-height": "13px", "text-align": "center" })}">✓</span>` : ""}</span>`;
+  })}">${
+    checked
+      ? `<span style="${styleObject({
+          "display": "block",
+          "color": "#ffffff",
+          "font-size": "10px",
+          "line-height": "13px",
+          "text-align": "center"
+        })}">✓</span>`
+      : ""
+  }</span>`;
 }
 
 function renderImage(token, settings) {
@@ -673,16 +1206,20 @@ function renderImage(token, settings) {
         "text-align": "center"
       })}">${alt}</span>`
     : "";
-  return `<section style="${styleObject({ "margin": "24px 0", "padding": "0", "text-align": "center" })}"><img src="${escapeAttribute(
-    token.src
-  )}" alt="${escapeAttribute(token.alt || "")}" style="${styleObject({
+  return `<section style="${styleObject({
+    "margin": "24px 0",
+    "padding": "0",
+    "text-align": "center"
+  })}"><img src="${escapeAttribute(token.src)}" alt="${escapeAttribute(
+    token.alt || ""
+  )}" style="${styleObject({
     "display": "block",
     "width": "100%",
     "max-width": "100%",
     "height": "auto",
     "margin": "0 auto",
     "border": `1px solid ${settings.lineColor}`,
-    "border-radius": "6px"
+    "border-radius": settings.codeStyle === "mono" ? "2px" : "6px"
   })}" />${caption}</section>`;
 }
 
@@ -690,30 +1227,44 @@ function renderCode(token, settings) {
   const isTree = /[├└│─→]/.test(token.text);
   const isPrompt = /[\u4e00-\u9fa5]/.test(token.text) && !isTree;
   const label = isTree ? "Decision Tree" : isPrompt ? "Prompt" : token.lang ? token.lang : "Code";
-  return `<pre style="${styleObject({
+
+  const isBlueprint = settings.codeStyle === "blueprint";
+  const isMono = settings.codeStyle === "mono";
+
+  const preStyle = {
     "box-sizing": "border-box",
     "overflow-x": "auto",
     "margin": "20px 0 22px",
     "padding": isPrompt ? "12px 15px 14px" : "14px 15px",
-    "border": `1px solid ${settings.lineColor}`,
-    "border-radius": "6px",
-    "background": settings.softBackground,
-    "color": "#24272f",
+    "border": isBlueprint ? "1px solid #cbd5e1" : `1px solid ${settings.lineColor}`,
+    "border-top": isBlueprint ? `2px solid ${settings.accent}` : undefined,
+    "border-radius": isMono ? "2px" : settings.codeStyle === "editorial" ? "4px" : "6px",
+    "background": isBlueprint ? "#f8fafc" : settings.softBackground,
+    "color": isBlueprint ? "#0f172a" : "#24272f",
     "font-size": "13px",
     "line-height": isPrompt ? "1.75" : "1.65",
     "white-space": "pre-wrap",
     "word-break": "break-word",
     "font-family": isPrompt
-      ? "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+      ? sansFontStack
       : "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
-  })}"><span style="${styleObject({
+  };
+
+  const labelStyle = {
     "display": "block",
     "margin": "0 0 8px",
+    "padding": isBlueprint ? "0 0 6px" : "0",
+    "border-bottom": isBlueprint ? "1px solid #e2e8f0" : undefined,
     "color": settings.accent,
     "font-size": "12px",
     "font-weight": "700",
+    "letter-spacing": isBlueprint || isMono ? "0.04em" : "0",
     "line-height": "1.3"
-  })}">${escapeHtml(label)}</span><code style="${styleObject({
+  };
+
+  return `<pre style="${styleObject(preStyle)}"><span style="${styleObject(
+    labelStyle
+  )}">${escapeHtml(label)}</span><code style="${styleObject({
     "font-family": "inherit",
     "font-size": "inherit",
     "line-height": "inherit"
@@ -746,7 +1297,11 @@ function renderTable(token, settings, context) {
   const header = token.header
     .map(
       (cell) =>
-        `<th style="${styleObject(tableCellStyle(settings, true))}">${renderInline(cell, settings, context)}</th>`
+        `<th style="${styleObject(tableCellStyle(settings, true))}">${renderInline(
+          cell,
+          settings,
+          context
+        )}</th>`
     )
     .join("");
   const rows = token.rows
@@ -755,12 +1310,19 @@ function renderTable(token, settings, context) {
         `<tr>${row
           .map(
             (cell) =>
-              `<td style="${styleObject(tableCellStyle(settings, false))}">${renderInline(cell, settings, context)}</td>`
+              `<td style="${styleObject(tableCellStyle(settings, false))}">${renderInline(
+                cell,
+                settings,
+                context
+              )}</td>`
           )
           .join("")}</tr>`
     )
     .join("");
-  return `<section style="${styleObject({ "overflow-x": "auto", "margin": "24px 0 26px" })}"><table style="${styleObject({
+  return `<section style="${styleObject({
+    "overflow-x": "auto",
+    "margin": "24px 0 26px"
+  })}"><table style="${styleObject({
     "width": "100%",
     "border-collapse": "collapse",
     "border": `1px solid ${settings.lineColor}`,
@@ -772,7 +1334,9 @@ function renderTable(token, settings, context) {
 }
 
 function tableCellStyle(settings, isHeader) {
+  const isMono = settings.codeStyle === "mono";
   return {
+    "border-top": isHeader && isMono ? `1.5px solid ${settings.accent}` : undefined,
     "border-bottom": `1px solid ${settings.lineColor}`,
     "padding": "10px 9px",
     "background": isHeader ? settings.softBackground : "#ffffff",
@@ -795,9 +1359,9 @@ function renderFootnotes(links, settings) {
           "font-size": "12px",
           "line-height": "1.55",
           "word-break": "break-all"
-        })}">[${index + 1}] ${escapeHtml(item.text)}: <span style="${styleObject({ color: settings.mutedColor })}">${escapeHtml(
-          item.url
-        )}</span></p>`
+        })}">[${index + 1}] ${escapeHtml(item.text)}: <span style="${styleObject({
+          color: settings.mutedColor
+        })}">${escapeHtml(item.url)}</span></p>`
     )
     .join("");
   return `<section style="${styleObject({
@@ -817,11 +1381,14 @@ function renderInline(text, settings, context) {
   const codePieces = [];
   let html = escapeHtml(text).replace(/`([^`]+)`/g, (_, code) => {
     const key = `@@CODE_${codePieces.length}@@`;
+    const isBlueprint = settings.inlineCodeStyle === "blueprint";
+    const isMono = settings.inlineCodeStyle === "mono";
     codePieces.push(
       `<code style="${styleObject({
         "padding": "2px 5px",
-        "border-radius": "4px",
-        "background": settings.softBackground,
+        "border": isBlueprint ? "1px solid #dbeafe" : undefined,
+        "border-radius": isMono ? "2px" : "4px",
+        "background": isBlueprint ? "#eff6ff" : settings.softBackground,
         "color": settings.accent,
         "font-family": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace",
         "font-size": "0.92em"
@@ -830,14 +1397,21 @@ function renderInline(text, settings, context) {
     return key;
   });
 
-  html = html.replace(/\*\*([^*]+)\*\*([：:])/g, (_, value, colon) => strongLabel(`${value}${colon}`, settings));
+  html = html.replace(/\*\*([^*]+)\*\*([：:])/g, (_, value, colon) =>
+    strongLabel(`${value}${colon}`, settings)
+  );
   html = html.replace(/\*\*([^*]+)\*\*/g, (_, value) => strong(value, settings));
   html = html.replace(/__([^_]+)__/g, (_, value) => strong(value, settings));
   html = html.replace(/\*([^*]+)\*/g, '<em style="font-style: normal; color: #5d636d;">$1</em>');
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => renderLink(label, url, settings, context));
-  html = html.replace(/(^|[\s(（：:])((?:https?:\/\/)[^\s<)）]+)(?=$|[\s)）,.，。])/g, (_, prefix, url) => {
-    return `${prefix}${renderLink(url, url, settings, context)}`;
-  });
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) =>
+    renderLink(label, url, settings, context)
+  );
+  html = html.replace(
+    /(^|[\s(（：:])((?:https?:\/\/)[^\s<)）]+)(?=$|[\s)）,.，。])/g,
+    (_, prefix, url) => {
+      return `${prefix}${renderLink(url, url, settings, context)}`;
+    }
+  );
 
   codePieces.forEach((piece, index) => {
     html = html.replace(`@@CODE_${index}@@`, piece);
@@ -917,9 +1491,9 @@ function decodeHtml(value) {
 async function copyHtml() {
   try {
     await writePlainText(lastHtml);
-    setStatus("HTML copied");
+    setStatus("HTML copied to clipboard", "success");
   } catch {
-    setStatus("Copy failed");
+    setStatus("Copy failed — please check clipboard permissions", "error");
   }
 }
 
@@ -935,19 +1509,31 @@ async function copyRichText() {
           "text/plain": textBlob
         })
       ]);
-      setStatus("Rich text copied");
+      flashCopyRichSuccess();
+      setStatus("Rich text copied — paste directly into WeChat editor", "success");
       return;
     }
     fallbackCopyNode(copyRoot);
-    setStatus("Rich text copied");
+    flashCopyRichSuccess();
+    setStatus("Rich text copied — paste directly into WeChat editor", "success");
   } catch {
     try {
       fallbackCopyNode(copyRoot);
-      setStatus("Rich text copied");
+      flashCopyRichSuccess();
+      setStatus("Rich text copied — paste directly into WeChat editor", "success");
     } catch {
-      setStatus("Copy failed");
+      setStatus("Copy failed — please check clipboard permissions", "error");
     }
   }
+}
+
+function flashCopyRichSuccess() {
+  if (!buttons.copyRichLabel) return;
+  buttons.copyRichLabel.textContent = "Copied";
+  window.clearTimeout(flashCopyRichSuccess.timer);
+  flashCopyRichSuccess.timer = window.setTimeout(() => {
+    buttons.copyRichLabel.textContent = "Copy Rich Text";
+  }, 1500);
 }
 
 async function writePlainText(text) {
@@ -976,10 +1562,12 @@ function fallbackCopyNode(node) {
   selection.removeAllRanges();
 }
 
-function setStatus(message) {
+function setStatus(message, tone = "default") {
   copyStatus.textContent = message;
+  copyStatus.dataset.tone = tone;
   window.clearTimeout(setStatus.timer);
   setStatus.timer = window.setTimeout(() => {
     copyStatus.textContent = "Ready";
-  }, 1800);
+    copyStatus.dataset.tone = "default";
+  }, 2200);
 }
