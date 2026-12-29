@@ -408,11 +408,13 @@ function init() {
   buttons.themeToggle.addEventListener("click", () => {
     const nextTheme = currentTheme === "dark" ? "light" : "dark";
     applyTheme(nextTheme, true);
+    trackEvent(`event/theme/${nextTheme}`, `Theme: ${nextTheme}`);
   });
 
   buttons.langToggle.addEventListener("click", () => {
     const nextLang = currentLang === "zh" ? "en" : "zh";
     applyLanguage(nextLang, true);
+    trackEvent(`event/lang/${nextLang}`, `Language: ${nextLang}`);
   });
 
   buttons.sample.addEventListener("click", () => {
@@ -421,6 +423,7 @@ function init() {
     saveState();
     render();
     setStatus("statusSampleLoaded", "success");
+    trackEvent("event/load-sample", "Load Sample Article");
   });
 
   buttons.reset.addEventListener("click", () => {
@@ -436,6 +439,7 @@ function init() {
     saveState();
     render();
     setStatus("statusReset", "success");
+    trackEvent("event/reset-style", "Reset Style");
   });
 
   buttons.copyHtml.addEventListener("click", copyHtml);
@@ -449,6 +453,19 @@ function init() {
       applyLanguage(event.newValue, false);
     }
   });
+}
+
+function trackEvent(path, title) {
+  try {
+    if (typeof window.goatcounter?.count !== "function") return;
+    window.goatcounter.count({
+      path,
+      title: title || path,
+      event: true
+    });
+  } catch {
+    // Ignore analytics errors when blocked or offline.
+  }
 }
 
 function t() {
@@ -656,6 +673,7 @@ function selectPreset(presetId) {
   saveState();
   render();
   setStatus("statusSwitchedPreset", "default", presets[nextPreset].name);
+  trackEvent(`event/preset/${nextPreset}`, `Preset: ${presets[nextPreset].name}`);
 }
 
 function bindLinkModeGroup() {
@@ -664,11 +682,15 @@ function bindLinkModeGroup() {
     btn.addEventListener("click", () => {
       const mode = btn.dataset.linkMode;
       if (!validLinkModes.has(mode)) return;
+      const changed = state.linkMode !== mode;
       state.linkMode = mode;
       syncLinkModeButtons();
       syncModifiedBadge();
       saveState();
       render();
+      if (changed) {
+        trackEvent(`event/link-mode/${mode}`, `Link Mode: ${mode}`);
+      }
     });
 
     btn.addEventListener("keydown", (event) => {
@@ -679,11 +701,16 @@ function bindLinkModeGroup() {
           ? (idx + 1) % buttonsList.length
           : (idx - 1 + buttonsList.length) % buttonsList.length;
       const target = buttonsList[nextIdx];
-      state.linkMode = target.dataset.linkMode;
+      const mode = target.dataset.linkMode;
+      const changed = state.linkMode !== mode;
+      state.linkMode = mode;
       syncLinkModeButtons();
       syncModifiedBadge();
       saveState();
       render();
+      if (changed) {
+        trackEvent(`event/link-mode/${mode}`, `Link Mode: ${mode}`);
+      }
       target.focus();
     });
   });
@@ -1808,6 +1835,7 @@ async function copyHtml() {
   try {
     await writePlainText(lastHtml);
     setStatus("statusHtmlCopied", "success");
+    trackEvent("event/copy-html", "Copy Inline HTML");
   } catch {
     setStatus("statusCopyFailed", "error");
   }
@@ -1827,16 +1855,19 @@ async function copyRichText() {
       ]);
       flashCopyRichSuccess();
       setStatus("statusRichCopied", "success");
+      trackEvent("event/copy-wechat", "Copy WeChat Rich Text");
       return;
     }
     fallbackCopyNode(copyRoot);
     flashCopyRichSuccess();
     setStatus("statusRichCopied", "success");
+    trackEvent("event/copy-wechat", "Copy WeChat Rich Text");
   } catch {
     try {
       fallbackCopyNode(copyRoot);
       flashCopyRichSuccess();
       setStatus("statusRichCopied", "success");
+      trackEvent("event/copy-wechat", "Copy WeChat Rich Text");
     } catch {
       setStatus("statusCopyFailed", "error");
     }
